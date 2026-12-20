@@ -312,3 +312,67 @@ body {
 #profile-btn {
     color: var(--text-secondary);
 }
+
+
+/* Main Chat Container */
+.chat-container {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    background: var(--glass-bg);
+    border: 1px solid var(--glass-border);
+    border-radius: 20px;
+    backdrop-filter: blur(20px);
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+    overflow: hidden;
+}
+
+/* Chat Header */
+.chat-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 20px 24px;
+    gap: 12px;
+}
+
+.model-selector {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 16px;
+    background: var(--glass-bg);
+    border: 1px solid var(--glass-border);
+    border-radius: 10px;
+    font-size: 14px;
+    transition: var(--transition);
+}
+
+.model-selector:hover {
+    border-color: var(--secondary);
+}
+
+.model-selector i {
+    font-size: 10px;
+    color: var(--text-secondary);
+}
+
+#menu-btn,
+#sidebar-toggle {
+    width: 36px;
+    height: 36px;
+    border-radius: 8px;
+    color: var(--text-secondary);
+    transition: var(--transition);
+}
+
+#menu-btn:hover,
+#sidebar-toggle:hover {
+    background: var(--glass-bg);
+    color: var(--text-primary);
+}
+
+#sidebar-toggle {
+    display: none;
+}
