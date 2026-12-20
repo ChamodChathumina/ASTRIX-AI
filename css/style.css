@@ -335,6 +335,7 @@ body {
     justify-content: space-between;
     padding: 20px 24px;
     gap: 12px;
+    flex-shrink: 0;
 }
 
 .model-selector {
@@ -385,18 +386,34 @@ body {
     display: flex;
     flex-direction: column;
     align-items: center;
-    justify-content: center;
-    padding: 30px;
+    justify-content: flex-start;
+    padding: 25px 30px;
     text-align: center;
     overflow-y: auto;
+    overflow-x: hidden;
+}
+
+.welcome-screen > * {
+    flex-shrink: 0;
+}
+
+.welcome-screen > :first-child {
+    margin-top: auto;
+}
+
+.welcome-screen > :last-child {
+    margin-bottom: auto;
 }
 
 .welcome-logo {
+    display: block;
     width: 120px;
     height: 120px;
+    object-fit: contain;
+    flex-shrink: 0;
     margin-bottom: 24px;
     filter: drop-shadow(0 0 25px rgba(124, 58, 237, 0.6));
-    animation: float 4s ease-in-out infinite;
+    animation: planetFloat 4s ease-in-out infinite;
 }
 
 .welcome-screen h1 {
@@ -417,17 +434,28 @@ body {
     line-height: 1.7;
 }
 
+.welcome-planet {
+    display: block;
+    width: 160px;
+    height: 110px;
+    object-fit: contain;
+    flex-shrink: 0;
+    margin-bottom: 15px;
+    filter: drop-shadow(0 0 20px rgba(124, 58, 237, 0.6));
+    animation: planetFloat 4s ease-in-out infinite;
+    transform-origin: center;
+    will-change: transform;
+}
+
 /* Logo Animation */
-@keyframes float {
+@keyframes planetFloat {
     0%, 100% {
         transform: translateY(0);
     }
-
     50% {
         transform: translateY(-10px);
     }
 }
-
 
 /* Suggestion Cards */
 .suggestion-container {
@@ -547,6 +575,7 @@ body {
     max-width: 850px;
     margin: 0 auto;
     padding: 15px 24px 0;
+    flex-shrink: 0;
 }
 
 .chat-form {
@@ -644,6 +673,7 @@ body {
 .chat-footer {
     padding: 12px 16px;
     text-align: center;
+    flex-shrink: 0;
 }
 
 .chat-footer p {
@@ -744,6 +774,12 @@ body {
         margin-bottom: 18px;
     }
 
+    .welcome-planet {
+        width: 120px;
+        height: 90px;
+        margin-bottom: 18px;
+    }
+
     .welcome-screen h1 {
         font-size: 28px;
     }
@@ -808,12 +844,4 @@ body {
     }
 }
 
-/* Reduced Motion Accessibility */
-@media (prefers-reduced-motion: reduce) {
-    *,
-    *::before,
-    *::after {
-        animation: none !important;
-        transition: none !important;
-    }
-}
+
