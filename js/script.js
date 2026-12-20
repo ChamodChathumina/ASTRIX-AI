@@ -278,3 +278,66 @@ function renderChatHistory() {
         chatHistory.appendChild(item);
     });
 }
+
+// Cancel Pending Response
+function cancelPendingResponse() {
+    clearTimeout(responseTimer);
+    responseTimer = null;
+
+    removeTypingIndicator();
+
+    isResponding = false;
+    sendBtn.disabled = false;
+}
+
+// Open Conversation
+function openConversation(id) {
+    const conversation = conversations.find(chat => chat.id === id);
+
+    if (!conversation) {
+        return;
+    }
+
+    cancelPendingResponse();
+
+    currentChatId = id;
+    chatBox.innerHTML = "";
+
+    welcomeScreen.hidden = true;
+    chatBox.hidden = false;
+
+    conversation.messages.forEach(function(message) {
+        displayMessage(message.text, message.sender);
+    });
+
+    userInput.value = "";
+    resizeTextarea();
+
+    renderChatHistory();
+    sidebar.classList.remove("active");
+    sidebarToggle.setAttribute("aria-expanded", "false");
+}
+
+// Start New Chat
+function startNewChat() {
+    cancelPendingResponse();
+
+    currentChatId = null;
+
+    chatBox.innerHTML = "";
+    chatBox.hidden = true;
+    welcomeScreen.hidden = false;
+
+    userInput.value = "";
+    resizeTextarea();
+
+    sidebar.classList.remove("active");
+    sidebarToggle.setAttribute("aria-expanded", "false");
+
+    renderChatHistory();
+
+    userInput.focus();
+}
+
+// New Chat Button
+newChatBtn.addEventListener("click", startNewChat);

@@ -889,3 +889,9 @@ body {
         animation: none;
     }
 }
+
+/* Active Conversation */
+#chat-history li.active {
+    background: rgba(124, 58, 237, 0.15);
+    color: var(--secondary);
+}
