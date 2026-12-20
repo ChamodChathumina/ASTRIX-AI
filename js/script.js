@@ -222,3 +222,59 @@ suggestionCards.forEach(function(card) {
         }
     });
 });
+
+// Save Conversations
+function saveConversations() {
+    try {
+        localStorage.setItem("astrix-conversations", JSON.stringify(conversations));
+    } catch (error) {
+        console.error("Unable to save conversations:", error);
+    }
+}
+
+// Load Conversations
+function loadConversations() {
+    try {
+        const savedChats = localStorage.getItem("astrix-conversations");
+
+        if (savedChats) {
+            const data = JSON.parse(savedChats);
+            conversations = Array.isArray(data) ? data : [];
+        }
+    } catch (error) {
+        conversations = [];
+        console.error("Unable to load conversations:", error);
+    }
+
+    renderChatHistory();
+}
+
+// Render Chat History
+function renderChatHistory() {
+    chatHistory.innerHTML = "";
+
+    conversations.forEach(function(conversation) {
+        const item = document.createElement("li");
+
+        item.textContent = conversation.title;
+        item.tabIndex = 0;
+        item.setAttribute("role", "button");
+
+        if (conversation.id === currentChatId) {
+            item.classList.add("active");
+        }
+
+        item.addEventListener("click", function() {
+            openConversation(conversation.id);
+        });
+
+        item.addEventListener("keydown", function(event) {
+            if (event.key === "Enter" || event.key === " ") {
+                event.preventDefault();
+                openConversation(conversation.id);
+            }
+        });
+
+        chatHistory.appendChild(item);
+    });
+}
