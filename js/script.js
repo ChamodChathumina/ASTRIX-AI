@@ -341,3 +341,31 @@ function startNewChat() {
 
 // New Chat Button
 newChatBtn.addEventListener("click", startNewChat);
+
+// Mobile Sidebar Toggle
+sidebarToggle.setAttribute("aria-expanded", "false");
+
+sidebarToggle.addEventListener("click", function() {
+    const isOpen = sidebar.classList.toggle("active");
+    sidebarToggle.setAttribute("aria-expanded", String(isOpen));
+});
+
+// Close Sidebar Outside
+document.addEventListener("click", function(event) {
+    if (
+        window.innerWidth <= 768 &&
+        !sidebar.contains(event.target) &&
+        !sidebarToggle.contains(event.target)
+    ) {
+        sidebar.classList.remove("active");
+        sidebarToggle.setAttribute("aria-expanded", "false");
+    }
+});
+
+// Close Sidebar Using Escape
+document.addEventListener("keydown", function(event) {
+    if (event.key === "Escape") {
+        sidebar.classList.remove("active");
+        sidebarToggle.setAttribute("aria-expanded", "false");
+    }
+});
