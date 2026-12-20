@@ -1,18 +1,91 @@
 
-body {
-    background-color: #090D1B;
-    color: #FFFFFF;
-    font-family: Arial, sans-serif;
-    text-align: center;
+/* Global Reset */
+* {
     margin: 0;
-    padding-top: 100px;
+    padding: 0;
+    box-sizing: border-box;
 }
 
-h1 {
-    font-size: 36px;
+/* Body */
+body {
+    font-family: 'Space Grotesk', sans-serif;
+    background-color: #090D1B;
+    color: #F1F5F9;
 }
 
-p {
-    color: #C084FC;
-    font-size: 18px;
+/* Images */
+img {
+    max-width: 100%;
+}
+
+.brand-logo {
+    width: 45px;
+}
+
+.welcome-logo {
+    width: 100px;
+}
+
+/* Form Elements */
+button,
+textarea {
+    font-family: inherit;
+}
+
+button {
+    cursor: pointer;
+}
+
+/* CSS Variables */
+:root {
+    --bg-dark: #090D1B;
+    --bg-secondary: #141B30;
+    --primary: #7C3AED;
+    --secondary: #C084FC;
+    --text-primary: #F1F5F9;
+    --text-secondary: #94A3B8;
+    --glass-bg: rgba(255, 255, 255, 0.04);
+    --glass-border: rgba(255, 255, 255, 0.1);
+    --transition: 0.3s ease;
+}
+
+/* Global Reset */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Space Grotesk', sans-serif;
+    background-color: var(--bg-dark);
+    color: var(--text-primary);
+    min-height: 100vh;
+}
+
+button,
+textarea {
+    font-family: inherit;
+}
+
+button {
+    cursor: pointer;
+    border: none;
+    background: none;
+    color: inherit;
+}
+
+img {
+    max-width: 100%;
+    object-fit: contain;
+}
+
+button:focus-visible,
+textarea:focus-visible {
+    outline: 2px solid var(--secondary);
+    outline-offset: 3px;
+}
+
+[hidden] {
+    display: none !important;
 }
