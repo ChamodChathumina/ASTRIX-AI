@@ -376,3 +376,54 @@ body {
 #sidebar-toggle {
     display: none;
 }
+
+
+/* Welcome Screen */
+.welcome-screen {
+    flex: 1;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 30px;
+    text-align: center;
+    overflow-y: auto;
+}
+
+.welcome-logo {
+    width: 120px;
+    height: 120px;
+    margin-bottom: 24px;
+    filter: drop-shadow(0 0 25px rgba(124, 58, 237, 0.6));
+    animation: float 4s ease-in-out infinite;
+}
+
+.welcome-screen h1 {
+    font-size: clamp(26px, 4vw, 42px);
+    font-weight: 600;
+    letter-spacing: -1.5px;
+    margin-bottom: 14px;
+    background: linear-gradient(135deg, #FFFFFF, var(--secondary));
+    background-clip: text;
+    -webkit-background-clip: text;
+    color: transparent;
+}
+
+.welcome-screen > p {
+    max-width: 500px;
+    font-size: 15px;
+    color: var(--text-secondary);
+    line-height: 1.7;
+}
+
+/* Logo Animation */
+@keyframes float {
+    0%, 100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-10px);
+    }
+}
