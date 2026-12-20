@@ -112,3 +112,79 @@ function removeTypingIndicator() {
         typing.remove();
     }
 }
+
+// Create Conversation
+function createConversation(message) {
+    const conversation = {
+        id: crypto.randomUUID(),
+        title: message.length > 30 ? message.slice(0, 30) + "..." : message,
+        messages: []
+    };
+
+    conversations.unshift(conversation);
+    currentChatId = conversation.id;
+
+    return conversation;
+}
+
+// Get Current Conversation
+function getCurrentConversation() {
+    return conversations.find(chat => chat.id === currentChatId);
+}
+
+// Save Message
+function saveMessage(text, sender) {
+    const conversation = getCurrentConversation();
+
+    if (conversation) {
+        conversation.messages.push({
+            text: text,
+            sender: sender
+        });
+
+        saveConversations();
+    }
+}
+
+// Send Message
+function sendMessage(message) {
+    const text = message.trim();
+
+    if (text === "" || isResponding) {
+        return;
+    }
+
+    if (!getCurrentConversation()) {
+        createConversation(text);
+    }
+
+    welcomeScreen.hidden = true;
+    chatBox.hidden = false;
+
+    displayMessage(text, "user");
+    saveMessage(text, "user");
+
+    userInput.value = "";
+    resizeTextarea();
+
+    isResponding = true;
+    sendBtn.disabled = true;
+
+    showTypingIndicator();
+    renderChatHistory();
+
+    responseTimer = setTimeout(() => {
+        removeTypingIndicator();
+
+        const response = generateResponse(text);
+
+        displayMessage(response, "bot");
+        saveMessage(response, "bot");
+
+        isResponding = false;
+        sendBtn.disabled = false;
+        responseTimer = null;
+
+        userInput.focus();
+    }, 1200);
+}
