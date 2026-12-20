@@ -540,3 +540,102 @@ body {
 .bot-message .message-content {
     border-top-left-radius: 4px;
 }
+
+/* Message Composer */
+.composer-container {
+    width: 100%;
+    max-width: 850px;
+    margin: 0 auto;
+    padding: 15px 24px 0;
+}
+
+.chat-form {
+    padding: 16px;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid var(--glass-border);
+    border-radius: 18px;
+    transition: var(--transition);
+}
+
+.chat-form:focus-within {
+    border-color: rgba(192, 132, 252, 0.6);
+    box-shadow: 0 0 20px rgba(124, 58, 237, 0.1);
+}
+
+/* Message Input */
+#user-input {
+    width: 100%;
+    min-height: 50px;
+    max-height: 150px;
+    padding: 5px;
+    background: transparent;
+    border: none;
+    outline: none;
+    resize: none;
+    color: var(--text-primary);
+    font-size: 15px;
+    line-height: 1.6;
+}
+
+#user-input::placeholder {
+    color: var(--text-secondary);
+}
+
+/* Composer Toolbar */
+.composer-toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-top: 12px;
+}
+
+.toolbar-left,
+.toolbar-right {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+#attach-btn,
+#reasoning-btn,
+#voice-btn {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    padding: 9px 12px;
+    color: var(--text-secondary);
+    font-size: 12px;
+    border-radius: 8px;
+    transition: var(--transition);
+}
+
+#attach-btn:hover,
+#reasoning-btn:hover,
+#voice-btn:hover {
+    background: var(--glass-bg);
+    color: var(--secondary);
+}
+
+/* Send Button */
+#send-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 42px;
+    height: 42px;
+    background: linear-gradient(135deg, #A855F7, var(--primary));
+    border-radius: 12px;
+    color: #FFFFFF;
+    font-size: 16px;
+    transition: var(--transition);
+}
+
+#send-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 20px rgba(124, 58, 237, 0.5);
+}
+
+#send-btn:active {
+    transform: scale(0.95);
+}
