@@ -43,3 +43,72 @@ function displayMessage(text, sender) {
 
     chatBox.scrollTop = chatBox.scrollHeight;
 }
+
+// Generate Demo Response
+function generateResponse(message) {
+    const text = message.toLowerCase().trim();
+
+    if (/\b(hello|hi|hey)\b/.test(text)) {
+        return "Hello! I'm Astrix, your cosmic co-pilot. How can I help you today?";
+    }
+
+    if (text.includes("your name")) {
+        return "My name is ASTRIX AI. I'm your cosmic AI assistant.";
+    }
+
+    if (text.includes("javascript")) {
+        return "JavaScript is a programming language used to make websites interactive and dynamic.";
+    }
+
+    if (text.includes("html")) {
+        return "HTML stands for HyperText Markup Language. It defines the structure of a webpage.";
+    }
+
+    if (text.includes("css")) {
+        return "CSS stands for Cascading Style Sheets. It controls the appearance and layout of a webpage.";
+    }
+
+    if (text.includes("project ideas")) {
+        return "Here are some project ideas:\n\n1. AI Chatbot\n2. Student Management System\n3. Expense Tracker\n4. Weather Application\n5. Portfolio Website";
+    }
+
+    if (text.includes("technology") || text.includes("teach me")) {
+        return "Artificial Intelligence allows computer systems to perform tasks such as learning, reasoning and problem-solving.";
+    }
+
+    if (text.includes("thank")) {
+        return "You're welcome! I'm always here to help.";
+    }
+
+    return "I'm currently running in demo mode. Full AI functionality will be available after model integration.";
+}
+
+// Show Typing Indicator
+function showTypingIndicator() {
+    const typing = document.createElement("div");
+    typing.id = "typing-indicator";
+    typing.classList.add("message", "bot-message");
+
+    typing.innerHTML = `
+        <div class="message-avatar">
+            <img src="assets/images/astrix-logo.png" alt="Astrix AI">
+        </div>
+        <div class="message-content typing-dots">
+            <span></span>
+            <span></span>
+            <span></span>
+        </div>
+    `;
+
+    chatBox.appendChild(typing);
+    chatBox.scrollTop = chatBox.scrollHeight;
+}
+
+// Remove Typing Indicator
+function removeTypingIndicator() {
+    const typing = document.getElementById("typing-indicator");
+
+    if (typing) {
+        typing.remove();
+    }
+}
