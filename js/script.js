@@ -1,0 +1,1 @@
+console.log("ASTRIX AI is ready!");

@@ -1,36 +1,143 @@
 
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
     <meta charset="UTF-8">
-
-    <meta name="viewport"
-          content="width=device-width, initial-scale=1.0">
-
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>ASTRIX AI</title>
-
-    <!-- Website Icon -->
-    <link rel="icon" type="image/png"
-          href="assets/images/astrix-logo.png">
-
-    <!-- CSS File -->
+    <link rel="icon" type="image/png" href="assets/images/astrix-logo.png">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
     <link rel="stylesheet" href="css/style.css">
 </head>
-
 <body>
+    <div class="app-container">
 
-    <img src="assets/images/astrix-logo.png"
-         alt="Astrix AI Logo"
-         width="150">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="brand">
+                <img src="assets/images/astrix-logo.png" alt="Astrix AI Logo" class="brand-logo">
+                <h2>ASTRIX <span>AI</span></h2>
+            </div>
 
-    <h1>Welcome to ASTRIX AI</h1>
+            <button id="new-chat-btn" class="new-chat-btn" type="button">
+                <i class="fa-regular fa-comment"></i> New Chat
+            </button>
 
-    <p>Beyond ordinary intelligence.</p>
+            <section class="history-section">
+                <h3><i class="fa-solid fa-clock-rotate-left"></i> Recent</h3>
+                <ul id="chat-history"></ul>
+            </section>
 
-    <!-- JavaScript File -->
+            <nav class="sidebar-nav">
+                <button id="settings-btn" type="button">
+                    <i class="fa-solid fa-gear"></i> Settings
+                </button>
+                <button id="help-btn" type="button">
+                    <i class="fa-regular fa-circle-question"></i> Help &amp; Updates
+                </button>
+            </nav>
+
+            <div class="info-card">
+                <i class="fa-solid fa-wand-magic-sparkles"></i>
+                <h3>Explore with Astrix</h3>
+                <p>Beyond ordinary intelligence.</p>
+                <button id="explore-btn" type="button">Explore Astrix</button>
+            </div>
+
+            <div class="user-profile">
+                <div class="profile-avatar">
+                    <i class="fa-solid fa-user"></i>
+                </div>
+                <div class="profile-info">
+                    <h4>Guest User</h4>
+                    <p>Free Plan</p>
+                </div>
+                <button id="profile-btn" type="button" aria-label="User profile">
+                    <i class="fa-solid fa-chevron-right"></i>
+                </button>
+            </div>
+        </aside>
+
+        <!-- Main Chat Container -->
+        <main class="chat-container">
+
+            <!-- Header -->
+            <header class="chat-header">
+                <button id="sidebar-toggle" type="button" aria-label="Toggle sidebar">
+                    <i class="fa-solid fa-bars"></i>
+                </button>
+                <button class="model-selector" type="button">
+                    Astrix 1.0 <i class="fa-solid fa-chevron-down"></i>
+                </button>
+                <button id="menu-btn" type="button" aria-label="More options">
+                    <i class="fa-solid fa-ellipsis"></i>
+                </button>
+            </header>
+
+            <!-- Welcome Screen -->
+            <section id="welcome-screen" class="welcome-screen">
+                <img src="assets/images/astrix-logo.png" alt="Astrix AI" class="welcome-logo">
+                <h1>Meet your cosmic co-pilot.</h1>
+                <p>I'm Astrix. Ask me anything, explore new ideas and go beyond the ordinary.</p>
+
+                <!-- Suggestion Cards -->
+                <div class="suggestion-container">
+                    <button class="suggestion-card" type="button" data-prompt="Explain JavaScript functions with examples.">
+                        <i class="fa-solid fa-code"></i>
+                        <span class="suggestion-title">Explain Code</span>
+                        <span class="suggestion-description">Understand programming concepts.</span>
+                    </button>
+                    <button class="suggestion-card" type="button" data-prompt="Give me creative software project ideas.">
+                        <i class="fa-regular fa-lightbulb"></i>
+                        <span class="suggestion-title">Explore Ideas</span>
+                        <span class="suggestion-description">Discover something creative.</span>
+                    </button>
+                    <button class="suggestion-card" type="button" data-prompt="Teach me something interesting about technology.">
+                        <i class="fa-solid fa-book-open"></i>
+                        <span class="suggestion-title">Learn Anything</span>
+                        <span class="suggestion-description">Expand your knowledge.</span>
+                    </button>
+                </div>
+            </section>
+
+            <!-- Chat Messages -->
+            <section id="chat-box" class="chat-box" aria-label="Conversation" aria-live="polite" hidden></section>
+
+            <!-- Message Composer -->
+            <div class="composer-container">
+                <form id="chat-form" class="chat-form">
+                    <textarea id="user-input" placeholder="Ask Astrix anything..." aria-label="Your message" rows="2" required></textarea>
+
+                    <div class="composer-toolbar">
+                        <div class="toolbar-left">
+                            <input type="file" id="file-input" hidden>
+                            <button id="attach-btn" type="button">
+                                <i class="fa-solid fa-paperclip"></i> Attach
+                            </button>
+                            <button id="reasoning-btn" type="button">
+                                <i class="fa-solid fa-brain"></i> Reasoning
+                            </button>
+                        </div>
+                        <div class="toolbar-right">
+                            <button id="voice-btn" type="button" aria-label="Voice input">
+                                <i class="fa-solid fa-microphone"></i>
+                            </button>
+                            <button id="send-btn" type="submit" aria-label="Send message">
+                                <i class="fa-solid fa-paper-plane"></i>
+                            </button>
+                        </div>
+                    </div>
+                </form>
+            </div>
+
+            <!-- Footer -->
+            <footer class="chat-footer">
+                <p>ASTRIX AI can make mistakes. Verify important information.</p>
+            </footer>
+        </main>
+    </div>
+
     <script src="js/script.js"></script>
-
 </body>
-
 </html>
