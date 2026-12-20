@@ -188,3 +188,17 @@ function sendMessage(message) {
         userInput.focus();
     }, 1200);
 }
+
+// Form Submission
+chatForm.addEventListener("submit", function(event) {
+    event.preventDefault();
+    sendMessage(userInput.value);
+});
+
+// Keyboard Events
+userInput.addEventListener("keydown", function(event) {
+    if (event.key === "Enter" && !event.shiftKey && !event.isComposing) {
+        event.preventDefault();
+        sendMessage(userInput.value);
+    }
+});
