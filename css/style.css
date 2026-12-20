@@ -168,3 +168,66 @@ body {
     transform: translateY(-2px);
     box-shadow: 0 6px 25px rgba(124, 58, 237, 0.4);
 }
+
+
+/* Chat History */
+.history-section {
+    flex: 1;
+    min-height: 80px;
+    overflow-y: auto;
+}
+
+.history-section h3 {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--text-secondary);
+    margin-bottom: 15px;
+}
+
+#chat-history {
+    list-style: none;
+}
+
+#chat-history li {
+    padding: 12px;
+    margin-bottom: 5px;
+    font-size: 13px;
+    color: var(--text-secondary);
+    border-radius: 8px;
+    cursor: pointer;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    transition: var(--transition);
+}
+
+#chat-history li:hover {
+    background: var(--glass-bg);
+    color: var(--text-primary);
+}
+
+/* Sidebar Navigation */
+.sidebar-nav {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.sidebar-nav button {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px;
+    font-size: 14px;
+    color: var(--text-secondary);
+    border-radius: 10px;
+    transition: var(--transition);
+}
+
+.sidebar-nav button:hover {
+    background: var(--glass-bg);
+    color: var(--secondary);
+}
