@@ -89,3 +89,23 @@ textarea:focus-visible {
 [hidden] {
     display: none !important;
 }
+
+/* Cosmic Background */
+body {
+    background:
+        radial-gradient(ellipse at 10% 90%, rgba(124, 58, 237, 0.18), transparent 45%),
+        radial-gradient(ellipse at 90% 10%, rgba(59, 130, 246, 0.15), transparent 45%),
+        var(--bg-dark);
+    background-attachment: fixed;
+}
+
+/* Main Application */
+.app-container {
+    display: flex;
+    width: 100%;
+    height: 100vh;
+    height: 100dvh;
+    padding: 16px;
+    gap: 16px;
+    overflow: hidden;
+}
