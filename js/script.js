@@ -202,3 +202,23 @@ userInput.addEventListener("keydown", function(event) {
         sendMessage(userInput.value);
     }
 });
+
+// Resize Textarea
+function resizeTextarea() {
+    userInput.style.height = "auto";
+    userInput.style.height = Math.min(userInput.scrollHeight, 150) + "px";
+}
+
+// Input Event
+userInput.addEventListener("input", resizeTextarea);
+
+// Suggestion Cards
+suggestionCards.forEach(function(card) {
+    card.addEventListener("click", function() {
+        const prompt = card.dataset.prompt;
+
+        if (prompt) {
+            sendMessage(prompt);
+        }
+    });
+});
