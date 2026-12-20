@@ -675,3 +675,145 @@ body {
 ::-webkit-scrollbar-thumb:hover {
     background: var(--primary);
 }
+
+/* Tablet Devices */
+@media (max-width: 1024px) {
+    .sidebar {
+        width: 220px;
+        padding: 12px;
+    }
+
+    .welcome-screen {
+        padding: 20px;
+    }
+
+    .suggestion-card {
+        padding: 15px;
+    }
+
+    .suggestion-container {
+        gap: 10px;
+    }
+}
+
+/* Mobile Devices */
+@media (max-width: 768px) {
+    .app-container {
+        padding: 8px;
+        gap: 0;
+    }
+
+    .sidebar {
+        position: fixed;
+        top: 8px;
+        bottom: 8px;
+        left: 8px;
+        width: min(260px, calc(100vw - 16px));
+        z-index: 100;
+        background: rgba(14, 18, 35, 0.96);
+        transform: translateX(calc(-100% - 16px));
+        visibility: hidden;
+        transition: var(--transition);
+    }
+
+    .sidebar.active {
+        transform: translateX(0);
+        visibility: visible;
+    }
+
+    .chat-container {
+        border-radius: 15px;
+    }
+
+    #sidebar-toggle {
+        display: block;
+    }
+
+    .chat-header {
+        padding: 15px;
+    }
+
+    .welcome-screen {
+        justify-content: flex-start;
+        padding: 25px 16px;
+    }
+
+    .welcome-logo {
+        width: 90px;
+        height: 90px;
+        margin-bottom: 18px;
+    }
+
+    .welcome-screen h1 {
+        font-size: 28px;
+    }
+
+    .welcome-screen > p {
+        font-size: 13px;
+    }
+
+    .suggestion-container {
+        grid-template-columns: 1fr;
+        max-width: 400px;
+        margin-top: 24px;
+    }
+
+    .suggestion-card {
+        padding: 14px;
+        gap: 6px;
+    }
+
+    .suggestion-card > i {
+        font-size: 18px;
+    }
+
+    .composer-container {
+        padding: 10px 12px 0;
+    }
+
+    .chat-form {
+        padding: 12px;
+    }
+
+    .chat-box {
+        padding: 16px;
+    }
+}
+
+/* Small Mobile Devices */
+@media (max-width: 400px) {
+    .welcome-screen h1 {
+        font-size: 24px;
+    }
+
+    .toolbar-left,
+    .toolbar-right {
+        gap: 4px;
+    }
+
+    #attach-btn,
+    #reasoning-btn,
+    #voice-btn {
+        padding: 7px;
+        font-size: 11px;
+    }
+
+    #send-btn {
+        width: 36px;
+        height: 36px;
+    }
+
+    .chat-footer p {
+        font-size: 10px;
+    }
+}
+
+/* Reduced Motion Accessibility */
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation: none !important;
+        transition: none !important;
+    }
+}
